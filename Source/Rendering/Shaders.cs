@@ -8,7 +8,8 @@ public class Shaders {
         Basic,
         Lighting,
         Halo,
-        Shadow
+        Shadow,
+        Star
     }
 
     public static Shader Get( Name name ) {
@@ -38,7 +39,8 @@ public class Shaders {
             [ Name.Basic    ] = "Basic",
             [ Name.Lighting ] = "Lighting",
             [ Name.Halo     ] = "Halo",
-            [ Name.Shadow   ] = "Shadow"
+            [ Name.Shadow   ] = "Shadow",
+            [ Name.Star     ] = "Star"
         };
 
         foreach( var e in l ) {

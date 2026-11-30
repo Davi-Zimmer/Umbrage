@@ -1,14 +1,13 @@
 using Raylib_cs;
 
 public class Texture {
-    
     private static Dictionary< Name, Texture2D > Loaded = new();
     private static List<Texture2D > DynamicTexture = new(); 
 
     public static void Load() {
 
-        AddTexture( Name.Ground , MissingTexture( 50, 1, Color.Gray   , Color.DarkGray ) );
-        AddTexture( Name.Missing, MissingTexture( 2 , 1, Color.Magenta, Color.Black    ) );
+        Add( Name.Ground , MissingTexture( 50, 1, Color.Gray   , Color.DarkGray ) );
+        Add( Name.Missing, MissingTexture( 2 , 1, Color.Magenta, Color.Black    ) );
 
     }
 
@@ -33,7 +32,7 @@ public class Texture {
 
     }
 
-    private static void AddTexture( Name name, Texture2D texture ) {
+    private static void Add( Name name, Texture2D texture ) {
         Loaded.Add( name, texture );
     }
 
@@ -53,7 +52,8 @@ public class Texture {
 
     public enum Name {
         Missing,
-        Ground
+        Ground,
+        ShadowMap
     }
 
 

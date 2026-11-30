@@ -10,7 +10,7 @@ public class Game {
 
     public static void Setup() {
 
-
+        
 
     }
 
@@ -19,12 +19,15 @@ public class Game {
         Texture.Load();
         Shaders.Load();
         Letter.Load();
+        RenderTexture.Load();
     }
 
     public static void Unload() {
         Texture.UnLoad();
         Shaders.Unload();
         Letter.Unload();
+        RenderTexture.Unload();
+
     }
 
     public static Status status = Status.Running;

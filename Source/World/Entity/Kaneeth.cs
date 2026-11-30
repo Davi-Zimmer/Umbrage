@@ -2,9 +2,9 @@ using System.Numerics;
 using Raylib_cs;
 
 public class Kaneeth: Enemy {
-    public PerceptronModule Perceptron;
-    public MemoryModule Memory;
-    public DecisionModule Decision;
+    // public PerceptronModule Perceptron;
+    // public MemoryModule Memory;
+    // public DecisionModule Decision;
     public float VisionAngle = 90f;
     public float VisionDistance = 15f;
     public int VisionSegments = 24;
@@ -27,9 +27,9 @@ public class Kaneeth: Enemy {
 
         });
 
-        Perceptron = new( this );
-        Memory     = new( this );
-        Decision   = new( this );
+        // Perceptron = new( this );
+        // Memory     = new( this );
+        // Decision   = new( this );
 
     }
 
@@ -37,9 +37,9 @@ public class Kaneeth: Enemy {
         
         ExecuteKeys();
 
-        Perceptron.Tick( delta );
+        //Perceptron.Tick( delta );
         
-        Memory.Tick();
+        //Memory.Tick();
 
     }
 
