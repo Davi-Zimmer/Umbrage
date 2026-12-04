@@ -10,15 +10,13 @@ public class Map {
     private List<GenericEntity> Scene = new();
     private List<Light> Lights = new();
     private List<Action> Actions = new();
-
     public float Ambient = 0; //0.12f;
-
     public Player Player;
     public Sun Sun;
-
-    public Shadows Shadows = new();
-
+    public ShadowRenderer Shadows = new();
     public Map(){
+        
+        Sky.Setup();
 
         Sun = new Sun( this ).Configure<Sun>( s => {
             
@@ -36,7 +34,7 @@ public class Map {
             k.RigidBody.AddShape( new BoxShape( 1 ) );
             Texture2D t = Texture.Get( Texture.Name.Missing );
             Raylib.SetMaterialTexture( ref k.Material, MaterialMapIndex.Diffuse, t );
-
+    
         }));
 
 
@@ -230,20 +228,7 @@ public class Map {
             }, notFound );
 
         });
-        
-        /*
-        RayCast( from, to )
-        .Ignore( ignore.RigidBody )
-        .Then( shape => {
 
-            FindEntityByRigidBody<T>( shape.RigidBody, e => {
-
-                cb( e ); 
-
-            }, notFound );
-
-        });
-        */
 
     }
 
@@ -269,8 +254,11 @@ public class Map {
 
         Step( delta );
 
+        //foreach( GenericEntity o in Scene ) o.Tick( delta );
+    
         Raylib.BeginMode3D( Player.Camera );
         {
+            Sky.Update( delta );
             foreach( GenericEntity o in Scene ) o.Update( delta );
             foreach( Light l in Lights ) l.Update( delta );
 

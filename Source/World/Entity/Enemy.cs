@@ -4,10 +4,8 @@ using Jitter2.Dynamics;
 using Raylib_cs;
 
 public class Enemy: Entity {
-
     public Model Model = new();
     public Vector3 RenderOffset = new( 0, -.5f, 0 );
-
     public Material Material = Raylib.LoadMaterialDefault();
 
     public Enemy( Map map ): base( map ) {

@@ -8,6 +8,28 @@ public class Game {
 
     public static Map Map = new();
 
+    public static void Setup() {
+
+        
+
+    }
+
+    public static void Load() {
+        Version.Load();
+        Texture.Load();
+        Shaders.Load();
+        Letter.Load();
+        RenderTexture.Load();
+    }
+
+    public static void Unload() {
+        Texture.UnLoad();
+        Shaders.Unload();
+        Letter.Unload();
+        RenderTexture.Unload();
+
+    }
+
     public static Status status = Status.Running;
 
     public enum Status {
@@ -59,7 +81,7 @@ public class Game {
         
         Raylib.ClearBackground( Color.Black );
 
-        Raylib.DrawText( message, x, y, fontSize, new Color(
+        Letter.DrawText( message, x, y, fontSize, new Color(
             255, 255, 255, alpha.Value
         ));
 
@@ -75,7 +97,7 @@ public class Game {
 
         Raylib.ClearBackground( Color.White );
 
-        Raylib.DrawText( message, x, y, fontSize, Color.Black );
+        Letter.DrawText( message, x, y, fontSize, Color.Black );
     }
 
     private static void GetMiddleText( string s, int fontSize, out int x, out int y ) {
@@ -85,6 +107,13 @@ public class Game {
     }
 
     public static void Update() {
+
+        // Letter.DrawText( "Hello World!", 10, 20, 20, Color.White );
+        // Letter.DrawText( "ABCDEFGHIJKLMNOPQRSTUVWXYZ", 10, 50, 20, Color.White );
+        // Letter.DrawText( "abcdefghijklmnopqrstuvwxyz", 10, 80, 20, Color.White );
+        // Letter.DrawText( "-+=/|\\{}()[]<>:;'`?!", 10, 110, 20, Color.White );
+        // Letter.DrawText( "0123456789", 10, 130, 20, Color.White );
+        // return;
 
         switch( status ) {
             
