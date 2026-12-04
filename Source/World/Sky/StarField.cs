@@ -4,8 +4,7 @@ using System.Numerics;
 using System.Runtime.InteropServices;
 using Raylib_cs;
 
-public unsafe class Starfield : IDisposable
-{
+public unsafe class Starfield {
     private const int StarCount = 50000;
     private const float StarRadius = 1000f;
     private float MinStarSize = .5f;
@@ -56,13 +55,13 @@ public unsafe class Starfield : IDisposable
         ];
 
         Vector2[] uvs = [
-            new(0, 0),
-            new(1, 0),
-            new(1, 1),
-
-            new(0, 0),
-            new(1, 1),
-            new(0, 1)
+            new( 0, 0 ),
+            new( 1, 0 ),
+            new( 1, 1 ),
+            
+            new( 0, 0 ),
+            new( 1, 1 ),
+            new( 0, 1 )
         ];
 
         for (int i = 0; i < StarCount; i++) {
@@ -83,12 +82,10 @@ public unsafe class Starfield : IDisposable
 
             float brightness = 0.55f + (float)random.NextDouble() * 0.45f;
 
-            // Cores predominantemente brancas e azuladas.
             byte r = (byte)random.Next(200, 256); // random.Next(205, 256);
             byte g = (byte)random.Next(200, 245); // random.Next(215, 256);
             byte b = (byte)random.Next(200, 256); // random.Next(230, 256);
 
-            // Pequena chance de estrelas mais quentes.
             if( random.NextDouble() < 0.08 ) {
                 r = 255;
                 g = (byte)random.Next(190, 235);
@@ -148,7 +145,7 @@ public unsafe class Starfield : IDisposable
         initialized       = true;
     }
 
-    public void Draw(Camera3D camera, float time) {
+    public void Draw( Camera3D camera, float time ) {
         
         if( !initialized ) return;
 

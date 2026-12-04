@@ -9,7 +9,8 @@ public class Shaders {
         Lighting,
         Halo,
         Shadow,
-        Star
+        Star,
+        Nebula
     }
 
     public static Shader Get( Name name ) {
@@ -36,11 +37,12 @@ public class Shaders {
         string shadersFolder = "./Assets/Shaders/"; 
 
         Dictionary< Name, string > l = new() {
-            [ Name.Basic    ] = "Basic",
-            [ Name.Lighting ] = "Lighting",
-            [ Name.Halo     ] = "Halo",
-            [ Name.Shadow   ] = "Shadow",
-            [ Name.Star     ] = "Star"
+            [ Name.Basic    ] = "Basic"    ,
+            [ Name.Lighting ] = "Lighting" ,
+            [ Name.Halo     ] = "Halo"     ,
+            [ Name.Shadow   ] = "Shadow"   ,
+            [ Name.Star     ] = "Star"     ,
+            [ Name.Nebula   ] = "Nebula"
         };
 
         foreach( var e in l ) {
