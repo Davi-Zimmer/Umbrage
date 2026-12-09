@@ -7,6 +7,8 @@ public class Enemy: Entity {
     public Model Model = new();
     public Vector3 RenderOffset = new( 0, -.5f, 0 );
     public Material Material = Raylib.LoadMaterialDefault();
+    public int ID = Utils.GetID();
+
 
     public Enemy( Map map ): base( map ) {
         
@@ -55,7 +57,6 @@ public class Enemy: Entity {
 
         */
     }
-        
 
     public void ShotForward() {
         float speed = 20f;

@@ -62,7 +62,11 @@ public class PlayerController {
 
         Vector3 movement = right * input.X + forward * input.Z;
 
-        return movement * DirectionalDashMultiplyer();
+        float dirDash = DirectionalDashMultiplyer();
+        
+        if( dirDash == 1 ) { if( !p.Grounded ) { movement *= .1f; } }
+
+        return movement * dirDash;
 
     }
 
@@ -71,12 +75,16 @@ public class PlayerController {
         if( p.CanDash && Raylib.IsKeyDown( DashKey ) && !DashLimit() ) {
 
             Dash();
+            p.RigidBody.Velocity *= new Vector3( 0, 1, 0 );            
             
-            return p.DashSpeed;
+            Hop();
+
+            return p.DashSpeed; 
 
         }
         
         return 1;
+
     }
 
     public static bool IsAnyUpButDashKey() {
@@ -124,9 +132,17 @@ public class PlayerController {
 
         Dash();
 
-        return direction * p.DashSpeed * p.Speed;
+        p.RigidBody.Velocity *= new Vector3( 0, 1, 0 );            
+        
+        Hop();
 
+        return direction * p.DashSpeed * 200; //* p.Speed;
 
+    }
+
+    private void Hop() {
+        p.RigidBody.ApplyImpulse( new( 0, 5, 0 ) );
+        
     }
 
     public void Dash() {

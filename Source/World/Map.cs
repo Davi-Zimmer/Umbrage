@@ -277,4 +277,8 @@ public class Map {
 
     }
 
+    public List<GenericEntity> GetScene() {
+        return Scene;
+    }
+
 }
