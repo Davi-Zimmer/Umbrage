@@ -34,9 +34,9 @@ public class Bar {
 
         Value = Clamp( Value + amount, Max );
 
-        IncreaseObserver.Trigger();
+        IncreaseObserver.Trigger(0);
 
-        if( Value == Max ) FilledObserver.Trigger();
+        if( Value == Max ) FilledObserver.Trigger(0);
 
     }
 
@@ -53,9 +53,9 @@ public class Bar {
 
         Value = Clamp( Value - amount, Max );
 
-        DecreaseObserver.Trigger();
+        DecreaseObserver.Trigger(0);
 
-        if( Value == 0 ) ZeroObserver.Trigger();
+        if( Value == 0 ) ZeroObserver.Trigger(0);
 
     }
 
@@ -105,9 +105,9 @@ public class BarF {
 
         Value = Clamp( Value + amount, Max );
 
-        IncreaseObserver.Trigger();
+        IncreaseObserver.Trigger(0);
 
-        if( Value == Max ) FilledObserver.Trigger();
+        if( Value == Max ) FilledObserver.Trigger(0);
 
     }
     public void Change( float i ) {
@@ -123,7 +123,7 @@ public class BarF {
 
         Value = Clamp( Value - amount, Max );
 
-        DecreaseObserver.Trigger();
+        DecreaseObserver.Trigger(0);
 
     }
 

@@ -2,12 +2,8 @@ using System.Numerics;
 using Raylib_cs;
 
 public class Kaneeth: Enemy {
-    // public PerceptronModule Perceptron;
-    // public MemoryModule Memory;
-    // public DecisionModule Decision;
-    public float VisionAngle = 90f;
-    public float VisionDistance = 15f;
-    public int VisionSegments = 24;
+
+    public PerceptronModule Perceptron;
 
     public Kaneeth( Map map ): base( map ) {
         Yaw   = 0;
@@ -17,7 +13,7 @@ public class Kaneeth: Enemy {
 
         Health.Reset( 1000 );
 
-        Health.DecreaseObserver.Add( () => {
+        Health.DecreaseObserver.Add( _ => {
 
             if( Health.Value != 0 ) return;
 
@@ -27,7 +23,8 @@ public class Kaneeth: Enemy {
 
         });
 
-        // Perceptron = new( this );
+        Perceptron = new( this );
+
         // Memory     = new( this );
         // Decision   = new( this );
 
@@ -37,10 +34,17 @@ public class Kaneeth: Enemy {
         
         ExecuteKeys();
 
+        Perceptron.Observe();
+
         //Perceptron.Tick( delta );
         
         //Memory.Tick();
 
+    }
+
+    public override void Render() {
+        Perceptron.Vision.DebugVision();
+        base.Render();
     }
 
     private void UpdateMemory() {

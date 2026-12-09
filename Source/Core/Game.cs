@@ -48,18 +48,18 @@ public class Game {
     }
 
     private static Tween dotCount = new Tween( 4, 1 ).Configure( t => {
-        t.FilledObserver.Add( () => t.Zero() );
+        t.FilledObserver.Add( _ => t.Zero() );
     });
 
     private static Tween count = new Tween( 50, 1 ).Configure( t => {
-        t.FilledObserver.Add( () => {
+        t.FilledObserver.Add( _ => {
             dotCount.CallBehaivor( Tween.Grown );
             t.Zero();
         });
     });
 
     private static Tween delay = new Tween( 100, 1 ).Configure( t => {
-        t.FilledObserver.Add( () => {
+        t.FilledObserver.Add( _ => {
             count.CallBehaivor( Tween.Grown );
         });
     });

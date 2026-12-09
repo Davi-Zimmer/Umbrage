@@ -8,7 +8,6 @@ public class Player : Entity {
     public Camera3D Camera;
     public int DashCooldownCount = 0;
     public int DashCooldown = 0;
-
     public float JumpMultiplyer = 10;
     public bool CanJump = true;
     public bool Walled = false;
@@ -23,15 +22,17 @@ public class Player : Entity {
         
         SetGameType( GameType.Player );
 
+        DashSpeed = 15;
+
         RigidBody.SetMassInertia( 10 );
 
         PlayerController.Begin( this );
 
-        Speed = 2;
+        Speed = 200;
 
-        RigidBody.Damping = new( .002f, .001f  );
+        RigidBody.Damping = new( .002f, .001f );
 
-        Health.DecreaseObserver.Add( () => {
+        Health.DecreaseObserver.Add( _ => {
 
             if( Health.Value == 0 ) {
 
@@ -59,7 +60,7 @@ public class Player : Entity {
         pc.ProcessUpKeys();
 
         Vector3 right       = Vector3.Normalize( Vector3.Cross( Forward, Vector3.UnitY  ) );
-        Vector3 forwardFlat = Vector3.Normalize(   new Vector3( Forward.X, 0, Forward.Z ) );
+        Vector3 forwardFlat = Vector3.Normalize( new Vector3( Forward.X, 0, Forward.Z ) );
 
         Vector3 force = new();
 
@@ -69,11 +70,12 @@ public class Player : Entity {
 
         force += pc.GetMovementDirection( forwardFlat, right, Speed );
 
-        RigidBody.ApplyImpulse( force );
+        RigidBody.ApplyImpulse( force * dt);
 
         UpdateCamera( Forward );
 
     }
+
     public override void Tick( float dt ) {
         
         Touching( out Grounded, out Walled );
@@ -82,7 +84,17 @@ public class Player : Entity {
         
         Forward = pc.GetForwardDelta();
         
-        RigidBody.Velocity *= new Vector3( .9f, 1f, .9f );
+        if( Grounded ) {
+            
+            float friction = 8.0f;
+
+            RigidBody.Velocity *= new Vector3( 
+                MathF.Max( 0, 1 - friction * dt ),
+                1f,
+                MathF.Max( 0, 1 - friction * dt )
+            );
+            
+        }
         
         CheckJumpReset();
 
@@ -91,7 +103,11 @@ public class Player : Entity {
         DashCooldownCount = Math.Max( DashCooldownCount - 1, 0 );
 
         if( Raylib.IsMouseButtonPressed( MouseButton.Right ) ) {
-            RigidBody.AddForce( ( 0, JumpMultiplyer*Speed * 100, 0 ) );
+            RigidBody.AddForce( new Vector3( 
+                0,
+                JumpMultiplyer*Speed*100,
+                0
+            ) * dt );
         }
 
         if( Raylib.IsMouseButtonPressed( MouseButton.Left ) ) Shot();

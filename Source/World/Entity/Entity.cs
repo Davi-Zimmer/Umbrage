@@ -8,7 +8,7 @@ public class Entity : GenericEntity {
     public float Speed = 2;
     public int MaxDash = 3;
     public int DashCount = 0;
-    public float DashSpeed = 50f;
+    public float DashSpeed = 10f;
 
     public Bar Health = new( 100 );
     public Vector3 Forward = new();

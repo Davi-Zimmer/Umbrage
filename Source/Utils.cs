@@ -116,6 +116,10 @@ class Utils {
         );
 
     }
-
+    
+    private static int LastID = 0;
+    public static int GetID() {
+        return ++LastID;
+    }
 
 }
