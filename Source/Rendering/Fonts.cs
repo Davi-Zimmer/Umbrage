@@ -6,7 +6,7 @@ public class Letter {
     public static float Spacing = 5;
     
     public static void Load() {
-        Default = Raylib.LoadFont( "Assets/Font/Brang.ttf" );
+        Default = Raylib.LoadFont( "Assets/Font/BitCoursV6.ttf" );
     }
 
     public static void Unload() {

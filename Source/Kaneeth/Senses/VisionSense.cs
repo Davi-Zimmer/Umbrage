@@ -1,14 +1,13 @@
 using System.Numerics;
-using System.Runtime.CompilerServices;
 using Raylib_cs;
 
-public class VisionModule {
+public class VisionSense {
     public Kaneeth Kaneeth;
     public float VisionAngle = 90f;
     public float VisionDistance = 15f;
     public int VisionSegments = 24;
 
-    public VisionModule( Kaneeth kaneeth ) {
+    public VisionSense( Kaneeth kaneeth ) {
         Kaneeth = kaneeth;
     }
 
@@ -56,9 +55,11 @@ public class VisionModule {
 
     }
 
-    public List<PanoramicVision> Observe() {
+    public void Observe() {
                
-        List<PanoramicVision> seen = new();
+        List<Vision>          seen      = new();
+        List<PerifericVision> periferic = new();
+
        
         Game.Map.GetScene().ForEach( e => {
 
@@ -71,18 +72,36 @@ public class VisionModule {
 
             if( !IsVisible( e.RigidBody.Position, e.GetHashCode() ) ) return;
 
-            seen.Add( new() {
-                Target          = e,
-                PanoramicFactor = panoramic,
-                Panoramic       = panoramic,
-                Distance        = distance,
-                Direction       = direction
+            float t = Utils.CalculateStimulus( 
+                Kaneeth.Attention,
+                distance,
+                panoramic,
+                20
+            );
 
-            });
+            if( t > .2f ) {
+                
+                seen.Add( new() {
+                    Target          = e,
+                    PanoramicFactor = panoramic,
+                    Distance        = distance,
+                    Direction       = direction
+
+                });
+            
+            } else {
+
+                periferic.Add( new() {
+                    Position = e.RigidBody.Position,
+                    Relevance = 1
+                });
+
+            }
 
         });
 
-        return seen;
+        Kaneeth.Memory.Include( seen );
+        Kaneeth.Memory.IncludeUnkown( periferic );
 
     }
 
