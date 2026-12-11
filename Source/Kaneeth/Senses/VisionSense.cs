@@ -9,6 +9,7 @@ public class VisionSense {
 
     public VisionSense( Kaneeth kaneeth ) {
         Kaneeth = kaneeth;
+        Kaneeth.Attention = 50;
     }
 
     private bool InPanoramic( Vector3 target, out float panoramic, out float distance, out Vector3 direction ) {
@@ -60,9 +61,8 @@ public class VisionSense {
         List<Vision>          seen      = new();
         List<PerifericVision> periferic = new();
 
-       
         Game.Map.GetScene().ForEach( e => {
-
+            
             if( !InPanoramic( 
                 e.RigidBody.Position,
                 out float panoramic,
@@ -76,17 +76,17 @@ public class VisionSense {
                 Kaneeth.Attention,
                 distance,
                 panoramic,
-                20
+                Kaneeth.Perceptron.Vision.VisionDistance
             );
 
-            if( t > .2f ) {
+            if( t > .4f ) {
                 
                 seen.Add( new() {
-                    Target          = e,
-                    PanoramicFactor = panoramic,
-                    Distance        = distance,
-                    Direction       = direction
-
+                    Target            = e,
+                    PanoramicFactor   = panoramic,
+                    Distance          = distance,
+                    Direction         = direction,
+                    LastViwedPosition = e.RigidBody.Position
                 });
             
             } else {

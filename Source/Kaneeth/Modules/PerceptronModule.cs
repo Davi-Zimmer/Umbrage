@@ -10,9 +10,9 @@ public class PerceptronModule {
 
     }
 
-    public List<Vision> Observe() {
+    public void Observe() {
         
-        return Vision.Observe();
+        Vision.Observe();
         
         // foreach( var vision in seen ) { }
 

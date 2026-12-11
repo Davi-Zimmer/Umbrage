@@ -6,7 +6,7 @@ public class MemoryModule {
     // 
 
     private Dictionary<int, Memory> Memories = new();
-    private List<PerifericVision> UnknownVision = new();
+    private List<PerifericVision> Uncertainty = new();
     
     public MemoryModule() {
         
@@ -16,7 +16,10 @@ public class MemoryModule {
 
         foreach( var pv in seen ) {
 
-            if( Memories.TryGetValue( pv.Target.ID, out _ ) ) continue;
+            if( Memories.TryGetValue( pv.Target.ID, out Memory m ) ) {
+                m.VisionData.LastViwedPosition = pv.Target.RigidBody.Position;
+                continue;
+            }
 
             Memory memory = new() {
                 Relevance = .1f,
@@ -34,20 +37,20 @@ public class MemoryModule {
 
     public void IncludeUnkown( List<PerifericVision> periferic ) {
         
-        foreach( var m in Memories ) {
-        
-            foreach( var pv in periferic ) {
-                
-                if( Utils.Around( m.Value.VisionData.Target.RigidBody.Position, pv.Position, 1 ) ) {
-                    
-                    UnknownVision.Add( pv );
+        foreach( var p in periferic ) {
+            
+            bool hasNerbyMemory = Memories.Values.Any( m => Utils.Around(
+                m.VisionData.LastViwedPosition,
+                p.Position,
+                1
+            ) );
 
-                }
+            bool alreadyUncertain = Uncertainty.Any( u => Utils.Around( u.Position, p.Position, 2 ) );
 
-            }
+            if( !hasNerbyMemory && !alreadyUncertain ) Uncertainty.Add( p ); 
 
         }
-
+    
     }
 
 }
