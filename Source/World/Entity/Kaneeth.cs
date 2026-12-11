@@ -38,7 +38,7 @@ public class Kaneeth: Enemy {
 
         // Memory.Include( Perceptron.Observe() );
 
-        //Perceptron.Tick( delta );
+        Perceptron.Observe();
             
         //Memory.Tick();
 
