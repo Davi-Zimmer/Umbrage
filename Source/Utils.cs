@@ -121,5 +121,26 @@ class Utils {
     public static int GetID() {
         return ++LastID;
     }
+    
+    public static float Percent( float current, float max ) {
+        return current * max / 100;
+    }
+
+    public static float CalculateStimulus( float attention, float distance, float peripheral, float referenceDistance) {
+        attention = Math.Clamp(attention, 0f, 100f);
+        peripheral = Math.Clamp(peripheral, 0f, 1f);
+
+        float distanceFactor = MathF.Exp(-distance / referenceDistance);
+
+        float peripheralFactor = 1f - peripheral * (100f - attention) / 200f;
+
+        return distanceFactor * peripheralFactor;
+    }
+
+    public static bool Around( Vector3 a, Vector3 b, float radius ) {
+        
+        return (a - b).LengthSquared() <= radius * radius;
+    
+    }
 
 }

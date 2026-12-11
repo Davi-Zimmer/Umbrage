@@ -4,6 +4,8 @@ using Raylib_cs;
 public class Kaneeth: Enemy {
 
     public PerceptronModule Perceptron;
+    public MemoryModule     Memory;
+    public float Attention = 100;
 
     public Kaneeth( Map map ): base( map ) {
         Yaw   = 0;
@@ -25,7 +27,7 @@ public class Kaneeth: Enemy {
 
         Perceptron = new( this );
 
-        // Memory     = new( this );
+        Memory     = new();
         // Decision   = new( this );
 
     }
@@ -34,10 +36,10 @@ public class Kaneeth: Enemy {
         
         ExecuteKeys();
 
-        Perceptron.Observe();
+        // Memory.Include( Perceptron.Observe() );
 
         //Perceptron.Tick( delta );
-        
+            
         //Memory.Tick();
 
     }

@@ -14,6 +14,7 @@ public class GenericEntity {
     }
 
     private GameType _Type = GameType.None;
+    public int ID = Utils.GetID();
 
     public RigidBody RigidBody;
     

@@ -2,20 +2,19 @@ using System.Numerics;
 
 public class PerceptronModule {
     
-    public VisionModule Vision;
+    public VisionSense Vision;
+
     public PerceptronModule( Kaneeth kaneeth ) {
         
         Vision = new( kaneeth );
 
     }
 
-    public void Observe() {
+    public List<Vision> Observe() {
         
-        List<PanoramicVision> seen = Vision.Observe();
-
-        foreach( var s in seen ) {
-            Console.WriteLine( s.Target.GetGameType() );
-        }
+        return Vision.Observe();
+        
+        // foreach( var vision in seen ) { }
 
     }
 
